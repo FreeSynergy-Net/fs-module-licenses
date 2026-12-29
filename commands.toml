@@ -27,7 +27,7 @@ label = "licenses.use"
 sets = [{ "set" = "records", "version" = 1 }]
 field = [
   { name = "subject", basic = "text", required = true, label = "licenses.use.subject" },
-  { name = "subject_kind", basic = "choice", required = true, choices = ["program", "data", "crate"], label = "licenses.use.subject-kind" },
+  { name = "subjectKind", basic = "choice", required = true, choices = ["program", "data", "crate"], label = "licenses.use.subject-kind" },
   { name = "expression", basic = "text", required = true, label = "licenses.use.expression" },
   { name = "source", basic = "text", label = "licenses.use.source" },
 ]
@@ -52,7 +52,7 @@ field = [
 name = "allowed"
 max = 512
 field = [
-  { name = "license_id", basic = "text", required = true, label = "licenses.policy.allowed" },
+  { name = "licenseId", basic = "text", required = true, label = "licenses.policy.allowed" },
 ]
 
 # Our own note on a licence (what it means for us, a reading hint, a link). The SPDX data is never edited; the note names the licence by SPDX id.
@@ -60,11 +60,11 @@ field = [
 kind = "license-note"
 ai_access = "read"
 object = "LicenseNote"
-names = "license_id"
+names = "licenseId"
 label = "licenses.note"
 sets = [{ "set" = "records", "version" = 1 }]
 field = [
-  { name = "license_id", basic = "text", required = true, label = "licenses.note.license-id" },
+  { name = "licenseId", basic = "text", required = true, label = "licenses.note.license-id" },
   { name = "note", basic = "text", required = true, label = "licenses.note.note" },
   { name = "link", basic = "text", label = "licenses.note.link" },
 ]
