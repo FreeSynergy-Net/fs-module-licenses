@@ -20,14 +20,14 @@ async fn the_licenses_sheet_registers_and_the_owner_reads_the_records() {
             "LicenseUse",
             &[
                 ("subject", "fs-object-unit"),
-                ("subject_kind", "crate"),
+                ("subject-kind", "crate"),
                 ("expression", "MIT OR Apache-2.0"),
             ],
         ),
         ("LicensePolicy", &[("profile", "release")]),
         (
             "LicenseNote",
-            &[("license_id", "MIT"), ("note", "Permissive.")],
+            &[("license-id", "MIT"), ("note", "Permissive.")],
         ),
     ];
     for (kind, fields) in rows {
