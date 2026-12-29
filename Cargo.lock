@@ -841,7 +841,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "fs-licenses-data"
+name = "fs-licenses-ids"
 version = "0.1.0"
 dependencies = [
  "serde_json",

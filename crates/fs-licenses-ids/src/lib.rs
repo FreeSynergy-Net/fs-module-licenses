@@ -8,6 +8,6 @@ mod allowed;
 mod known;
 mod problem;
 
-pub use allowed::{RELEASE_POLICY, allowed_ids};
+pub use allowed::allowed_ids;
 pub use known::{KnownIds, known_ids};
 pub use problem::DataProblem;

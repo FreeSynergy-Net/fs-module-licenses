@@ -12,10 +12,6 @@ const TEXT_MOST: usize = 64 * 1024;
 /// The most ids of a policy.
 const IDS_MOST: usize = 512;
 
-/// The starting policy for a release of our own repositories (data: `data/release-policy.txt`). It is only the starting list: the policy object of
-/// the module (`license-policy`) of the person who releases is the truth, and it may be narrower.
-pub const RELEASE_POLICY: &str = include_str!("../data/release-policy.txt");
-
 /// The ids of a policy text.
 ///
 /// # Errors

@@ -1,5 +1,5 @@
 [package]
-name = "fs-licenses-data"
+name = "fs-licenses-ids"
 description = "The licence data for the licence check: the ids of the SPDX list (read from the unchanged files of fs-data-licenses) and the allowed ids of a policy, as plain sets"
 version.workspace = true
 edition.workspace = true

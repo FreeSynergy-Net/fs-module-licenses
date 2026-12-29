@@ -1,5 +1,5 @@
 # The starting policy for a release of our own repositories: the licences a dependency may carry. One SPDX id per line; `#` starts a comment.
-# Only the starting list. The policy object of the licenses module is the truth and may be narrower. Not legal advice.
+# Seed of the `license-policy` record, profile `release` (imported once). The policy object of the licenses module is the truth and may be narrower. Not legal advice.
 # Our own code: MIT OR Apache-2.0.
 MIT
 Apache-2.0
