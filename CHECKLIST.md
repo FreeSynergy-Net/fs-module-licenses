@@ -6,3 +6,6 @@
 - [ ] 29.12. Add the id check: an id in `allowed` and in a note must be an id of `fs-data-licenses` (a native or the Check's input check).
 - [ ] 29.12. The policy per profile: which profiles exist (release, internal, ...) is a setting; AI ceiling Read on the policy (done in the sheet).
 - [ ] 29.12. Remove `.fs/ci-patch.toml` before landing; the lock comes from the index.
+- [ ] 29.12. Security class: when the licence check gates anything (a release, an install), `license-policy` is a security kind: create and update are `human_only` words (two rows); an AI seat stays at Read.
+- [ ] 29.12. Nothing checks a stored `expression` until the host has value kinds as a field type; until then the Check of `fs-operator-code` parses it again with `fs-object-license-expression`.
+- [ ] 29.12. Field names are camelCase (the blueprint check refuses underscores); read the first CI result for the words the host expects in `create` (kebab or camelCase).
