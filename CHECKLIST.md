@@ -8,4 +8,4 @@
 - [ ] 29.12. Remove `.fs/ci-patch.toml` before landing; the lock comes from the index.
 - [ ] 29.12. Security class: when the licence check gates anything (a release, an install), `license-policy` is a security kind: create and update are `human_only` words (two rows); an AI seat stays at Read.
 - [ ] 29.12. Nothing checks a stored `expression` until the host has value kinds as a field type; until then the Check of `fs-operator-code` parses it again with `fs-object-license-expression`.
-- [ ] 29.12. Field names are camelCase (the blueprint check refuses underscores); read the first CI result for the words the host expects in `create` (kebab or camelCase).
+- [ ] 29.12. Field names are camelCase (the blueprint check refuses underscores); the host expects kebab words in `create` (`subject-kind`, `license-id`): green on Windows at 1fe7fd25.
