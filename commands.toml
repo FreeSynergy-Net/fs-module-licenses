@@ -1,0 +1,70 @@
+format = "fsp/1"
+role = "module"
+# Sheet of the module `licenses`: which licence a program, a data repository or a crate carries (the link `license-use`), which licences a profile allows
+# (`license-policy`) and our own notes on a licence (`license-note`). The licence list itself is data (`fs-data-licenses`, the SPDX list unchanged) and the
+# expression is the value kind of `fs-object-license-expression`; the check of a dependency tree against a policy is one Check of `fs-operator-code`.
+# Both views (licence -> who uses it, subject -> its licences) come from the ONE kind `license-use`: the licences an expression names are read from it
+# (`LicenseExpression::license_ids`), there is no second link kind.
+module = "licenses"
+contract = "licenses"
+contract_version = "0.1.0"
+scope = "own-contract"
+form_source_level = 2
+provides = ["licenses"]
+commands = []
+requires = []
+host = ">= 0.4"
+rights = "owner-only"
+
+# The link: a program, a data repository or a crate (by its name) and the SPDX expression it carries. One record per subject; the expression is text here until
+# the host offers the value kind `license-expression` as a field type (card).
+[[kinds]]
+kind = "license-use"
+ai_access = "read"
+object = "LicenseUse"
+names = "subject"
+label = "licenses.use"
+sets = [{ "set" = "records", "version" = 1 }]
+field = [
+  { name = "subject", basic = "text", required = true, label = "licenses.use.subject" },
+  { name = "subject_kind", basic = "choice", required = true, choices = ["program", "data", "crate"], label = "licenses.use.subject-kind" },
+  { name = "expression", basic = "text", required = true, label = "licenses.use.expression" },
+  { name = "source", basic = "text", label = "licenses.use.source" },
+]
+
+# The policy of a profile: which licences are allowed. The check reads it and reports one finding per dependency; an AI seat reads it and never writes it.
+[[kinds]]
+kind = "license-policy"
+ai_access = "read"
+object = "LicensePolicy"
+names = "profile"
+label = "licenses.policy"
+sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }]
+words = [
+  { word = "delete", human_only = true, expect = "required", ask = "licenses.ask.delete-policy" },
+]
+field = [
+  { name = "profile", basic = "text", required = true, label = "licenses.policy.profile" },
+]
+
+# The allowed licences of the policy: one SPDX id each (an id of the list in `fs-data-licenses`).
+[[kinds.part]]
+name = "allowed"
+max = 512
+field = [
+  { name = "license_id", basic = "text", required = true, label = "licenses.policy.allowed" },
+]
+
+# Our own note on a licence (what it means for us, a reading hint, a link). The SPDX data is never edited; the note names the licence by SPDX id.
+[[kinds]]
+kind = "license-note"
+ai_access = "read"
+object = "LicenseNote"
+names = "license_id"
+label = "licenses.note"
+sets = [{ "set" = "records", "version" = 1 }]
+field = [
+  { name = "license_id", basic = "text", required = true, label = "licenses.note.license-id" },
+  { name = "note", basic = "text", required = true, label = "licenses.note.note" },
+  { name = "link", basic = "text", label = "licenses.note.link" },
+]

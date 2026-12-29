@@ -1,0 +1,14 @@
+# Words of the licenses module (Unicode MessageFormat 2): exactly the label and ask keys of commands.toml, one per line.
+licenses.ask.delete-policy = Delete this policy?
+licenses.note = Licence note
+licenses.note.license-id = Licence (SPDX id)
+licenses.note.link = Link
+licenses.note.note = Note
+licenses.policy = Licence policy
+licenses.policy.allowed = Allowed licence (SPDX id)
+licenses.policy.profile = Profile
+licenses.use = Licence of a program, data or crate
+licenses.use.expression = Licence expression (SPDX)
+licenses.use.source = Where it was read
+licenses.use.subject = Name
+licenses.use.subject-kind = Kind
