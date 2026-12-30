@@ -1,0 +1,20 @@
+[package]
+name = "fs-format-layout"
+description = "The install layout of a program (format 3): the text a package carries that names the program, its host, the modules it needs and its frontends, read to one checked value"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+fs-core-command.workspace = true
+fs-core-value.workspace = true
+semver.workspace = true
+serde.workspace = true
+toml.workspace = true
+
+[lints]
+workspace = true
