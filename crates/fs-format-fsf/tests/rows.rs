@@ -74,6 +74,18 @@ fn an_unknown_header_key_is_refused_at_its_place() {
 }
 
 #[test]
+fn a_reserved_name_is_refused_whatever_its_value_a_table_does_not_hide_it() {
+    for key in ["engine", "exec", "schema", "kind", "start"] {
+        let text =
+            format!("format = \"fsf/1\"\nname = \"a\"\ntitle = \"t\"\n{key} = {{ x = 1 }}\n");
+        let error = parse_frontend(&text).expect_err(key);
+        assert_eq!(error.place(), key, "{key}");
+    }
+    let text = format!("{SAMPLE}\n[engine]\nx = 1\n");
+    assert!(parse_frontend(&text).is_err());
+}
+
+#[test]
 fn start_is_not_a_header_key_the_program_file_owns_it() {
     let text = with(
         "style = \"default\"\n",

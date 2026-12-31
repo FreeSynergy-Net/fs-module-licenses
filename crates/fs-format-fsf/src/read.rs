@@ -4,7 +4,7 @@
 //! set), every table is the body and is left to the forms reader; the first fault is returned as a stable word with its place.
 
 use fs_core_command::FrontendName;
-use fs_core_value::check_kebab;
+use fs_core_value::{CheckedName, ModuleName, check_kebab};
 use toml::Value;
 
 use crate::header::{FORMAT, FrontendHeader};
@@ -20,6 +20,11 @@ fn body_start(text: &str) -> usize {
     }
     text.find("\n[").map_or(text.len(), |at| at + 1)
 }
+
+/// The header keys and the keys of the old forms header: reserved names, whatever their value (a table named `engine` is not a body key).
+const RESERVED: [&str; 10] = [
+    "format", "name", "title", "engine", "extends", "style", "schema", "kind", "exec", "start",
+];
 
 /// A table or an array of tables belongs to the body.
 fn is_body(value: &Value) -> bool {
@@ -86,7 +91,7 @@ pub fn parse_frontend_with(text: &str, limits: Limits) -> Result<FrontendHeader,
     let (mut format, mut name, mut title) = (None, None, None);
     let (mut engine, mut extends, mut style) = (None, None, None);
     for (key, value) in &table {
-        if is_body(value) {
+        if is_body(value) && !RESERVED.contains(&key.as_str()) {
             continue;
         }
         match key.as_str() {
@@ -107,7 +112,10 @@ pub fn parse_frontend_with(text: &str, limits: Limits) -> Result<FrontendHeader,
     let title = title.ok_or_else(|| missing("title"))?;
     Ok(FrontendHeader {
         name: FrontendName::parse(&name).map_err(|_| FsfError::new(Fault::NameInvalid, "name"))?,
-        title: kebab(&title, VALUE_MOST, Fault::TitleInvalid, "title")?,
+        // the one text key rule of fsp (`TextKey`): the module-name rule (A1 K2: one type in fs-core-value is a card)
+        title: ModuleName::parse(&title)
+            .map(|_| title.clone())
+            .map_err(|_| FsfError::new(Fault::TitleInvalid, "title"))?,
         engine: engine
             .map(|e| kebab(&e, VALUE_MOST, Fault::EngineInvalid, "engine"))
             .transpose()?,
