@@ -57,7 +57,7 @@ fn the_same_value_gives_the_same_bytes_and_the_text_is_a_fixed_point() {
 #[test]
 fn the_canonical_order_is_layout_then_modules_then_frontends_as_held() {
     let text = write_layout(&parse_layout(SAMPLE).unwrap()).unwrap();
-    assert_eq!(text, SAMPLE.replace(">=0.0.5, <0.1.0", ">=0.0.5, <0.1.0"));
+    assert_eq!(text, SAMPLE);
     assert!(text.ends_with('\n') && !text.ends_with("\n\n"));
     assert!(!text.contains('#'), "no comment, no time");
 }
@@ -67,7 +67,7 @@ fn a_layout_without_modules_writes_and_reads_back() {
     let none = SAMPLE[..SAMPLE.find("[[module]]").unwrap()].to_owned()
         + &SAMPLE[SAMPLE.find("[[file]]").unwrap()..];
     let layout = parse_layout(&none).unwrap();
-    assert!(layout.modules().is_empty());
+    assert_eq!(layout.modules(), []);
     let text = write_layout(&layout).unwrap();
     assert_eq!(parse_layout(&text).unwrap(), layout);
 }

@@ -74,7 +74,7 @@ fn the_sample_of_the_generator_reads() {
 #[test]
 fn a_layout_without_a_module_reads() {
     let text = "[layout]\nformat = 3\nname = \"x-layout\"\nprogram = \"x\"\nversion = \"1.0.0\"\nhost = \"host\"\n\n[[file]]\nrole = \"exchange\"\nfrontend = \"f\"\npath = \"a.toml\"\ncovers = \"all\"\n";
-    assert!(parse_layout(text).unwrap().modules().is_empty());
+    assert_eq!(parse_layout(text).unwrap().modules(), []);
 }
 
 #[test]
