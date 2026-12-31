@@ -84,7 +84,13 @@ impl<'a> Context<'a> {
             return LiteralValue::Error(self.stop(Refusal::TooLong));
         }
         formualizer_eval::builtins::load_builtins();
-        let Ok(ast) = formualizer_parse::parser::parse(text) else {
+        // the parser takes a text without `=` as a plain text value; a formula always starts with `=`
+        let parsed = if text.starts_with('=') {
+            formualizer_parse::parser::parse(text).ok()
+        } else {
+            None
+        };
+        let Some(ast) = parsed else {
             // a text that is no formula is a refusal at the top, a value error inside a formula cell
             return LiteralValue::Error(if top {
                 self.stop(Refusal::NotParsed)
