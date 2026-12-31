@@ -1,0 +1,20 @@
+[package]
+name = "fs-operator-formula"
+description = "The formula engine of the data program: an OpenFormula text is calculated over a read-only cell source with named refusals and budgets, through a foreign engine used only by its Interpreter"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+# Foreign crates, used unchanged and pinned exactly (A2 row 15173 G3). Features: none (the crate defaults are `system-clock` only, which gives an
+# ambient clock for NOW(): off). The engine is used ONLY through `Interpreter` over our own context; its `Engine` and `Workbook` are never used.
+formualizer-eval = { version = "=0.18.0", default-features = false }
+formualizer-parse = { version = "=4.5.0", default-features = false }
+formualizer-common = { version = "=4.5.0", default-features = false }
+
+[lints]
+workspace = true
