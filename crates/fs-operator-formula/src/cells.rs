@@ -13,7 +13,7 @@ pub enum CellValue {
     Text(String),
     /// A truth value.
     Bool(bool),
-    /// A formula (OpenFormula text, with `=`), calculated when it is read.
+    /// A formula (`OpenFormula` text, with `=`), calculated when it is read.
     Formula(String),
 }
 

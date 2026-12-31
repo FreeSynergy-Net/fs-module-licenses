@@ -116,7 +116,7 @@ fn the_text_and_the_depth_have_their_budgets() {
     let long = format!("=1{}", "+1".repeat(200));
     assert_eq!(run(&long), Err(Refusal::TooLong));
     let shallow = Limits { depth: 1, ..LIMITS };
-    assert_eq!(run_with("=C2", shallow, 0), Err(Refusal::TooDeep));
+    assert_eq!(run_with("=D1", shallow, 0), Err(Refusal::TooDeep));
     assert_eq!(run("not a formula ((("), Err(Refusal::NotParsed));
 }
 

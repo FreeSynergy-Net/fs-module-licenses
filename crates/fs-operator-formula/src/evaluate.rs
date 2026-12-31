@@ -33,7 +33,7 @@ const fn refusal_of(kind: ExcelErrorKind) -> Refusal {
     }
 }
 
-/// Calculates `formula` (OpenFormula text, with the leading `=`) on `sheet`, reading only what `cells` shows, inside the budgets of `limits`.
+/// Calculates `formula` (`OpenFormula` text, with the leading `=`) on `sheet`, reading only what `cells` shows, inside the budgets of `limits`.
 ///
 /// # Errors
 ///
