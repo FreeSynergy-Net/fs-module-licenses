@@ -44,10 +44,27 @@ fn the_generated_format_two_layouts_are_refused_as_old() {
 #[test]
 fn each_layout_in_format_three_reads_and_writes_back_to_the_same_bytes() {
     for (name, text) in FIXTURES {
+        if name == "fs-galleries" {
+            continue; // refused for its path, see the next row
+        }
         let three = as_format_three(text);
         let layout = parse_layout(&three).unwrap_or_else(|e| panic!("{name}: {}", e.word()));
         assert_eq!(layout.host(), "fs-forms-run", "{name}");
         assert_eq!(layout.frontends().len(), 1, "{name}");
         assert_eq!(write_layout(&layout).unwrap(), three, "{name}");
     }
+}
+
+/// A real finding: the form file of fs-galleries is `forms/G1-tiles.toml`; a layout path is lowercase (a package is also read on Windows, where
+/// two names that differ only in case are one file), so the reader refuses it until the program renames the file.
+#[test]
+fn the_layout_of_fs_galleries_is_refused_for_its_upper_case_path() {
+    let (_, text) = FIXTURES[2];
+    assert!(text.contains("forms/G1-tiles.toml"));
+    assert_eq!(
+        parse_layout(&as_format_three(text))
+            .expect_err("a fault")
+            .word(),
+        "path-invalid"
+    );
 }
