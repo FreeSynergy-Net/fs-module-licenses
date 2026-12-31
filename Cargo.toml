@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+authors = ["FreeSynergy <support@freesynergy.net>"]
+repository = "https://github.com/FreeSynergy-Net/fs-format-fsf"
+publish = ["freesynergy"]
+version = "0.1.0"
+
+[workspace.dependencies]
+fs-core-command = { version = "0.4.0", registry = "freesynergy" }
+fs-core-value = { version = "0.4.0", registry = "freesynergy" }
+toml = { version = "0.9", default-features = false, features = ["parse", "serde"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"

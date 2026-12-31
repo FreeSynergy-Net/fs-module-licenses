@@ -1,0 +1,26 @@
+# ADR 0041: keep debug output small
+[profile.dev]
+debug = "line-tables-only"      # enough for backtraces, a fraction of full debug info
+incremental = true
+
+[profile.dev.package."*"]
+debug = false                    # no debug info for dependencies
+
+[profile.release]
+debug = false
+strip = "symbols"
+lto = "thin"
+
+# The registry of our crates (fs-release docs/crate-index.md): the one index string, the same everywhere.
+[registries.freesynergy]
+index = "https://github.com/FreeSynergy-Net/fs-crates"
+[patch.freesynergy]
+fs-core-value = { git = "https://github.com/FreeSynergy-Net/fs-core-registry", rev = "d17fbc62628d60e324f668cc704035f4ab375ca7" }
+fs-core-time = { git = "https://github.com/FreeSynergy-Net/fs-core-registry", rev = "d17fbc62628d60e324f668cc704035f4ab375ca7" }
+fs-core-command = { git = "https://github.com/FreeSynergy-Net/fs-core-registry", rev = "d17fbc62628d60e324f668cc704035f4ab375ca7" }
+fs-core-code = { git = "https://github.com/FreeSynergy-Net/fs-core-registry", rev = "d17fbc62628d60e324f668cc704035f4ab375ca7" }
+fs-core-format = { git = "https://github.com/FreeSynergy-Net/fs-core-format", rev = "74103ef53ca4f15b2ce5c81836598cde84639eaa" }
+fs-format-synonyms = { git = "https://github.com/FreeSynergy-Net/fs-format-synonyms", rev = "18c4ef1d9f38ad4137c69c9537b7f0294a3165f6" }
+fs-format-target = { git = "https://github.com/FreeSynergy-Net/fs-format-target", rev = "525685df4ca48509a1301a08003c2961ac065fd2" }
+fs-format-command-line = { git = "https://github.com/FreeSynergy-Net/fs-format-command-line", rev = "bb4f68af0a7de8f7c1485561868f0d33cd22bc62" }
+fs-format-toml = { git = "https://github.com/FreeSynergy-Net/fs-format-toml", rev = "96e52608aed4545a5e0c278c0b758d295df6c769" }
